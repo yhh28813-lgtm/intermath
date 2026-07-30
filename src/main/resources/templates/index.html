@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Intermath | Inicio</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/asistente.css">
+</head>
+
+<body>
+
+    <!-- ===================== FONDO ANIMADO ===================== -->
+
+    <div class="fondo">
+
+        <span>Σ</span>
+        <span>π</span>
+        <span>∫</span>
+        <span>√</span>
+        <span>f(x)</span>
+        <span>x²</span>
+        <span>Li(x)</span>
+        <span>λ</span>
+
+    </div>
+
+    <!-- ===================== NAVBAR ===================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <div class="cerebro">
+
+                🧠
+
+                <span>Σ</span>
+                <span>π</span>
+                <span>∫</span>
+
+            </div>
+
+            <div>
+
+                <h2>Intermath</h2>
+
+                <small>
+                    Plataforma educativa
+                </small>
+
+            </div>
+
+        </div>
+
+        <nav>
+
+            <a href="/" class="activo">Inicio</a>
+
+            <a href="/calculadora">Calculadora</a>
+
+            <a href="/teoria">Teoría</a>
+            <button id="modoOscuro">
+                <script src="/js/tema.js"></script>
+    🌙
+</button>
+
+        </nav>
+
+    </header>
+
+    <!-- ===================== HERO ===================== -->
+
+    <section class="hero">
+
+        <div class="hero-texto">
+
+            <h1>
+
+    Aprende el método de
+
+    <span class="texto-destacado">
+
+        Interpolación de Lagrange
+
+    </span>
+
+</h1>
+
+            <p>
+
+                Intermath es una plataforma interactiva diseñada para
+                facilitar el aprendizaje de la interpolación mediante
+                teoría, ejemplos, gráficas dinámicas y una calculadora
+                desarrollada para estudiantes de ingeniería.
+
+            </p>
+
+            <div class="hero-botones">
+
+                <a href="/calculadora" class="btnPrincipal">
+
+                    🚀 Comenzar
+
+                </a>
+
+                <a href="/teoria" class="btnSecundario">
+
+                    📚 Ver teoría
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-card">
+
+            <h3>
+
+                Método de Lagrange
+
+            </h3>
+
+            <div class="formula">
+
+                P(x)=Σ yi·Li(x)
+
+            </div>
+
+            <div class="estado">
+
+                <p>✔ Polinomios base</p>
+
+                <p>✔ Interpolación</p>
+
+                <p>✔ Visualización</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================== CARACTERÍSTICAS ===================== -->
+
+    <section class="caracteristicas">
+
+        <h2>
+
+            ¿Qué ofrece Intermath?
+
+        </h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <div class="icono">📚</div>
+
+                <h3>Teoría</h3>
+
+                <p>
+
+                    Aprende desde cero el método
+                    de interpolación.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icono">🧮</div>
+
+                <h3>Calculadora</h3>
+
+                <p>
+
+                    Calcula automáticamente utilizando
+                    el método de Lagrange.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icono">📈</div>
+
+                <h3>Gráficas</h3>
+
+                <p>
+
+                    Observa el comportamiento del
+                    polinomio generado.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icono">📄</div>
+
+                <h3>Reportes</h3>
+
+                <p>
+
+                    Descarga el procedimiento completo
+                    en PDF.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================== OBJETIVO ===================== -->
+
+    <section class="objetivo">
+
+        <h2>
+
+            Nuestro objetivo
+
+        </h2>
+
+        <p>
+
+            Facilitar el aprendizaje del método de
+            interpolación de Lagrange mediante una
+            plataforma moderna, intuitiva y visual.
+
+        </p>
+
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+
+    <footer>
+
+        © 2026 Intermath · Equipo5_Naranjas
+
+    </footer>
+
+    <script src="/js/script.js"></script>
+
+    <!-- ===================== ASISTENTE DE IA ===================== -->
+
+    <div id="asistenteIA">
+
+        <button id="abrirAsistente" title="Preguntar a Intermath IA">🤖</button>
+
+        <div id="panelAsistente" class="oculto">
+
+            <div class="asistente-header">
+
+                <span>🤖 Asistente Intermath</span>
+
+                <button id="cerrarAsistente">✕</button>
+
+            </div>
+
+            <div id="mensajesAsistente" class="asistente-mensajes">
+
+                <div class="msg msg-bot">
+                    ¡Hola! 👋 Pregúntame sobre interpolación, el método de Lagrange o cómo usar la calculadora.
+                </div>
+
+            </div>
+
+            <form id="formAsistente" class="asistente-form">
+
+                <input id="inputAsistente" type="text" placeholder="Escribe tu pregunta..." autocomplete="off">
+
+                <button type="submit">➤</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="/js/asistente.js"></script>
+
+</body>
+
+</html>

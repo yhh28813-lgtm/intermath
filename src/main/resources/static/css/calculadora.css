@@ -1,0 +1,739 @@
+/* =======================================
+   INTERMATH
+   CALCULADORA DE INTERPOLACIÓN
+======================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+
+    background:linear-gradient(135deg,#fff8f2,#ffe8d6);
+    color:#333;
+    min-height:100vh;
+    transition:.4s;
+
+}
+
+/* =======================================
+   BOTÓN MODO OSCURO (navbar)
+======================================= */
+
+#modoOscuro{
+
+    margin-left:20px;
+    border:none;
+    background:#FF6B00;
+    color:#fff;
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+#modoOscuro:hover{
+
+    transform:rotate(180deg);
+
+}
+
+/* =======================================
+   MODO OSCURO
+======================================= */
+
+body.dark{
+
+    background:linear-gradient(135deg,#1b1b1b,#151515);
+    color:#f0f0f0;
+
+}
+
+body.dark .navbar{
+
+    background:#222;
+    box-shadow:0 5px 20px rgba(0,0,0,.3);
+
+}
+
+body.dark .navbar h2{
+
+    color:#FF8C3D;
+
+}
+
+body.dark .navbar nav a{
+
+    color:#e6e6e6;
+
+}
+
+body.dark .navbar .activo,
+body.dark .navbar nav a:hover{
+
+    color:#FF8C3D;
+
+}
+
+body.dark .card{
+
+    background:#242424;
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+
+}
+
+body.dark .card h1,
+body.dark .grafica h2,
+body.dark .resultado h2,
+body.dark .resultado h1{
+
+    color:#FF8C3D;
+
+}
+
+body.dark .descripcion,
+body.dark .grupo label,
+body.dark .resultado p,
+body.dark .procedimiento p{
+
+    color:#dcdcdc;
+
+}
+
+body.dark select,
+body.dark .valor,
+body.dark .tabla input{
+
+    background:#2f2f2f;
+    color:#f0f0f0;
+    border-color:#444;
+
+}
+
+body.dark .tabla td{
+
+    background:#2a2a2a;
+    color:#f0f0f0;
+    border-bottom:1px solid #3a3a3a;
+
+}
+
+body.dark .resultado{
+
+    background:#2a2320;
+    border-left-color:#FF8C3D;
+
+}
+
+body.dark .resultado hr{
+
+    border-top-color:#3a3a3a;
+
+}
+
+body.dark .procedimiento{
+
+    background:#20262e;
+    border-left-color:#4A90E2;
+
+}
+
+/* La gráfica se deja en fondo claro a propósito: Chart.js
+   dibuja los textos de los ejes en color oscuro y no son
+   legibles sobre un fondo negro. */
+body.dark .grafica{
+
+    box-shadow:0 12px 35px rgba(0,0,0,.35);
+
+}
+
+/* =======================================
+   NAVBAR
+======================================= */
+
+.navbar{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 8%;
+
+    background:#fff;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+}
+
+.navbar h2{
+
+    color:#FF6B00;
+    font-size:30px;
+    font-weight:bold;
+
+}
+
+.navbar nav{
+
+    display:flex;
+    gap:25px;
+
+}
+
+.navbar nav a{
+
+    text-decoration:none;
+    color:#555;
+    font-size:17px;
+    font-weight:600;
+    transition:.3s;
+
+}
+
+.navbar nav a:hover{
+
+    color:#FF6B00;
+
+}
+
+.navbar .activo{
+
+    color:#FF6B00;
+
+}
+
+/* =======================================
+   CONTENEDOR
+======================================= */
+
+.contenedor{
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+
+    padding:50px 20px;
+
+}
+
+/* =======================================
+   TARJETA PRINCIPAL
+======================================= */
+
+.card{
+
+    width:100%;
+    max-width:950px;
+
+    background:#fff;
+
+    border-radius:25px;
+
+    padding:40px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.12);
+
+    animation:aparecer .8s ease;
+
+}
+
+.card h1{
+
+    text-align:center;
+
+    color:#FF6B00;
+
+    font-size:38px;
+
+    margin-bottom:15px;
+
+}
+
+.descripcion{
+
+    text-align:center;
+
+    color:#666;
+
+    font-size:18px;
+
+    margin-bottom:35px;
+
+    line-height:1.7;
+
+}
+
+/* =======================================
+   GRUPOS
+======================================= */
+
+.grupo{
+
+    margin-bottom:25px;
+
+}
+
+.grupo label{
+
+    display:block;
+
+    font-weight:bold;
+
+    margin-bottom:10px;
+
+    color:#333;
+
+}
+/* =======================================
+   INPUTS Y SELECT
+======================================= */
+
+select,
+.valor{
+
+    width:100%;
+
+    padding:15px 18px;
+
+    border:2px solid #e6e6e6;
+
+    border-radius:15px;
+
+    font-size:17px;
+
+    background:#fff;
+
+    transition:.3s;
+
+}
+
+select:focus,
+.valor:focus{
+
+    outline:none;
+
+    border-color:#FF6B00;
+
+    box-shadow:0 0 10px rgba(255,107,0,.20);
+
+}
+
+/* =======================================
+   TABLA
+======================================= */
+
+.tabla{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin:30px 0;
+
+    overflow:hidden;
+
+    border-radius:15px;
+
+}
+
+.tabla thead{
+
+    background:#FF6B00;
+
+    color:#fff;
+
+}
+
+.tabla th{
+
+    padding:18px;
+
+    font-size:18px;
+
+}
+
+.tabla td{
+
+    padding:12px;
+
+    background:#fff;
+
+    border-bottom:1px solid #eee;
+
+}
+
+.tabla input{
+
+    width:100%;
+
+    padding:14px;
+
+    border:2px solid #ddd;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+.tabla input:focus{
+
+    outline:none;
+
+    border-color:#FF6B00;
+
+    box-shadow:0 0 8px rgba(255,107,0,.18);
+
+}
+
+/* =======================================
+   BOTONES
+======================================= */
+
+.botones{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:15px;
+
+    margin-top:30px;
+
+    margin-bottom:35px;
+
+}
+
+.botones button{
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:14px;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    color:#fff;
+
+}
+
+/* Calcular */
+
+#btnCalcular{
+
+    background:#FF6B00;
+
+}
+
+/* Limpiar */
+
+#btnLimpiar{
+
+    background:#6c757d;
+
+}
+
+/* Procedimiento */
+
+#btnProcedimiento{
+
+    background:#4A90E2;
+
+}
+
+/* PDF */
+
+#btnPDF{
+
+    background:#2BB673;
+
+}
+
+.botones button:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+
+}
+
+.botones button:active{
+
+    transform:scale(.97);
+
+}
+/* =======================================
+   RESULTADO
+======================================= */
+
+.resultado{
+
+    display:none;
+
+    margin-top:35px;
+
+    padding:30px;
+
+    background:#fffaf5;
+
+    border-left:8px solid #FF6B00;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    animation:aparecer .6s ease;
+
+}
+
+.resultado h2{
+
+    color:#FF6B00;
+
+    margin-bottom:20px;
+
+}
+
+.resultado h3{
+
+    color:#444;
+
+    margin-top:20px;
+
+    margin-bottom:10px;
+
+}
+
+.resultado h1{
+
+    text-align:center;
+
+    color:#FF6B00;
+
+    font-size:42px;
+
+    margin-top:25px;
+
+}
+
+.resultado p{
+
+    line-height:1.8;
+
+    color:#555;
+
+}
+
+.resultado hr{
+
+    margin:25px 0;
+
+    border:none;
+
+    border-top:1px solid #e5e5e5;
+
+}
+
+/* =======================================
+   PROCEDIMIENTO
+======================================= */
+
+.procedimiento{
+
+    display:none;
+
+    margin-top:25px;
+
+    padding:25px;
+
+    background:#f8fbff;
+
+    border-left:6px solid #4A90E2;
+
+    border-radius:15px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    animation:aparecer .5s ease;
+
+}
+
+.procedimiento h2{
+
+    color:#4A90E2;
+
+    margin-bottom:15px;
+
+}
+
+.procedimiento h3{
+
+    margin-top:20px;
+
+    color:#444;
+
+}
+
+.procedimiento p{
+
+    margin:10px 0;
+
+    line-height:1.8;
+
+}
+
+/* =======================================
+   GRÁFICA
+======================================= */
+
+.grafica{
+
+    margin-top:40px;
+
+    background:#fff;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    box-shadow:0 12px 35px rgba(0,0,0,.08);
+
+}
+
+.grafica h2{
+
+    text-align:center;
+
+    color:#FF6B00;
+
+    margin-bottom:20px;
+
+}
+
+.grafica canvas{
+
+    width:100% !important;
+
+    max-height:420px;
+
+}
+
+/* =======================================
+   ANIMACIONES
+======================================= */
+
+@keyframes aparecer{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* =======================================
+   RESPONSIVE
+======================================= */
+
+@media(max-width:900px){
+
+    .botones{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    .navbar{
+
+        flex-direction:column;
+
+        gap:15px;
+
+        text-align:center;
+
+    }
+
+    .navbar nav{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+    }
+
+    .card{
+
+        padding:25px;
+
+    }
+
+    .card h1{
+
+        font-size:30px;
+
+    }
+
+    .descripcion{
+
+        font-size:16px;
+
+    }
+
+    .botones{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .resultado h1{
+
+        font-size:34px;
+
+    }
+
+    .grafica{
+
+        padding:15px;
+
+    }
+
+    .grafica canvas{
+
+        max-height:280px;
+
+    }
+
+}

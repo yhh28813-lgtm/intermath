@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Intermath | Biblioteca</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/libro.css">
+    <link rel="stylesheet" href="/css/asistente.css">
+
+</head>
+
+<body>
+
+<!--==========================
+        NAVBAR
+===========================-->
+
+<header class="navbar">
+
+    <h2>🧠 Intermath</h2>
+
+    <nav>
+
+        <a href="/">Inicio</a>
+
+        <a href="/calculadora">Calculadora</a>
+
+        <a href="/teoria" class="activo">📖 Biblioteca</a>
+        <button id="modoOscuro">🌙</button>
+        <script src="/js/tema.js"></script>
+
+    </nav>
+
+</header>
+
+
+
+<!--==========================
+        BIBLIOTECA
+===========================-->
+
+<section class="biblioteca">
+
+<div class="escena">
+
+<div class="libro" id="libro">
+
+
+
+    <!--==========================
+            PORTADA
+    ===========================-->
+
+    <div class="portada">
+
+        <div class="cinta">
+
+            INTERMATH
+
+        </div>
+
+        <h1>
+
+            Biblioteca Interactiva
+
+        </h1>
+
+        <h3>
+
+            Método de
+            Interpolación
+            de Lagrange
+
+        </h3>
+
+        <p>
+
+            Aprende teoría,
+            historia,
+            ejemplos,
+            aplicaciones
+            y mucho más.
+
+        </p>
+
+        <button id="abrirLibro">
+
+            📖 Abrir libro
+
+        </button>
+
+    </div>
+
+
+
+    <!--==========================
+            INTERIOR
+    ===========================-->
+
+    <div class="interior">
+
+
+
+        <!--==========================
+                HOJA 1
+        ===========================-->
+
+        <div class="hoja activa">
+
+            <section class="pagina izquierda">
+
+                <div class="encabezado">
+
+                    🧠 INTERMATH
+
+                </div>
+
+                <h2>
+
+                    Bienvenid@
+
+                </h2>
+
+                <p>
+
+                    Bienvenidos al libro
+                    interactivo de Intermath (Interpolación).
+
+                </p>
+
+                <p>
+
+                    ¡Bienvenido a Intermath! 📐📘
+Intermath es una plataforma creada para facilitar el aprendizaje de las matemáticas mediante contenido organizado, explicaciones claras y herramientas interactivas. Nuestro objetivo es ayudarte a comprender los conceptos fundamentales, fortalecer tus habilidades de razonamiento lógico y convertir cada reto matemático en una oportunidad para aprender. Explora la teoría, practica con ejercicios y continúa creciendo en el fascinante mundo de las matemáticas. ¡Tu aprendizaje comienza aquí! 🚀
+
+                </p>
+
+                <span class="numero">
+
+                    1
+
+                </span>
+
+            </section>
+
+
+
+            <section class="pagina derecha">
+
+                <div class="encabezado">
+
+                    Índice
+
+                </div>
+
+                <ul>
+
+                    <li>📖 Introducción</li>
+
+                    <li>📜 Historia</li>
+
+                    <li>📈 Interpolación</li>
+
+                    <li>🧮 Método de Lagrange</li>
+
+                    <li>📐 Fórmula</li>
+
+                    <li>✏ Procedimiento</li>
+
+                    <li>💡 Ejemplo</li>
+
+                    <li>🌎 Aplicaciones</li>
+
+                    <li>⚖ Ventajas</li>
+
+                    <li>📚 Bibliografía</li>
+
+                </ul>
+
+                <span class="numero">
+
+                    2
+
+                </span>
+
+            </section>
+
+        </div>
+
+        <!--==========================
+                HOJA 2
+        ===========================-->
+
+        <div class="hoja">
+
+            <section class="pagina izquierda">
+
+                <div class="encabezado">
+
+                    📘 Introducción
+            
+
+                </div>
+
+                <p>
+
+                    La interpolación es una técnica matemática utilizada para estimar valores desconocidos a partir de un conjunto de datos conocidos. Es una herramienta fundamental en áreas como la ingeniería, la informática, la economía y las ciencias, ya que permite predecir información cuando no se dispone de todos los datos necesarios.
+
+                </p>
+                <p>
+
+                    Su objetivo principal es construir una función matemática que pase por un conjunto de puntos conocidos para estimar valores intermedios con la mayor precisión posible. Existen diversos métodos de interpolación, siendo el método de Lagrange uno de los más utilizados por su facilidad de aplicación cuando se cuenta con pocos datos.
+
+                </p>
+
+                <span class="numero">
+
+                    3
+
+                </span>
+
+            </section>
+
+
+
+            <section class="pagina derecha">
+
+                <div class="encabezado">
+
+                    📜 Historia
+
+                </div>
+
+                <p>
+
+                    La interpolación tiene sus orígenes en la antigüedad, cuando astrónomos y matemáticos buscaban estimar posiciones de estrellas y planetas a partir de observaciones limitadas.
+
+                </p>
+                <p>
+
+                    Durante los siglos XVII y XVIII, el desarrollo del cálculo permitió crear métodos más precisos para aproximar funciones. Uno de los matemáticos más importantes en este campo fue Joseph-Louis Lagrange (1736-1813), quien desarrolló el famoso Polinomio de Lagrange, una técnica que permite construir un polinomio que pasa exactamente por un conjunto de puntos conocidos.
+
+                </p>
+                <p>
+
+                    Actualmente, la interpolación es una herramienta indispensable en programas de computadora, simulaciones, gráficos digitales, análisis de datos e inteligencia artificial.
+                </p>
+
+                <span class="numero">
+
+                    4
+
+                </span>
+
+            </section>
+
+        </div>
+
+    </div>
+
+    <!--==========================
+                HOJA 3
+        ===========================-->
+
+        <div class="hoja">
+
+            <section class="pagina izquierda">
+
+                <div class="encabezado">
+
+                    📈 Interpolación
+
+                </div>
+
+                <p>
+
+                    La interpolación consiste en estimar un valor desconocido ubicado entre dos o más datos conocidos.
+
+                </p>
+                <p>
+
+                    Por ejemplo, si se conoce la temperatura a las 10:00 y a las 12:00 horas, mediante interpolación se puede estimar la temperatura aproximada a las 11:00 horas.
+
+                </p>
+                <p>
+
+                    La interpolación supone que existe una relación continua entre los datos, por lo que es posible aproximar los valores intermedios con un margen de error pequeño.
+
+                </p>
+                <p>
+
+                    Existen diferentes métodos de interpolación, entre ellos:
+
+Interpolación lineal.
+Interpolación polinómica.
+Método de Lagrange.
+Método de Newton.
+Splines cúbicos.
+
+                </p>
+                
+                <span class="numero">
+
+                    5
+
+                </span>
+
+            </section>
+
+
+
+            <section class="pagina derecha">
+
+                <div class="encabezado">
+
+                   🧮 Método de Lagrange
+
+                </div>
+
+                <p>
+
+                    El método de Lagrange es un procedimiento de interpolación polinómica que permite obtener un único polinomio capaz de pasar exactamente por todos los puntos conocidos.
+                </p>
+
+            <p>
+
+                    A diferencia de otros métodos, no es necesario resolver sistemas de ecuaciones, ya que utiliza una fórmula directa para construir el polinomio.
+
+                </p>
+
+                <p>
+
+                    Este método es especialmente útil cuando se dispone de pocos puntos y se desea obtener una aproximación exacta.
+
+                </p>
+
+                <p>
+
+                    Características principales:
+
+Produce un polinomio único.
+Pasa exactamente por todos los puntos conocidos.
+Es sencillo de implementar.
+Se utiliza ampliamente en programación y análisis numérico.
+                </p>
+
+                <span class="numero">
+
+                    6
+
+                </span>
+
+            </section>
+
+        </div>
+
+    </div>
+
+    <!--==========================
+                HOJA 4
+        ===========================-->
+
+        <div class="hoja">
+
+            <section class="pagina izquierda">
+
+                <div class="encabezado">
+
+                    📐 Fórmula
+            
+
+                </div>
+
+                <p>
+                    El polinomio de interpolación de Lagrange se expresa como: P(x)=i=0∑n​yi​Li​(x)
+                </p>
+                <p>
+                    donde: Li​(x)=j=0,j=i∏n​xi​−xj​x−xj​​
+
+                </p>
+                <p>
+                   Donde:
+P(x): valor interpolado.
+xi: valores conocidos.
+yi: resultados conocidos.
+Li(x): polinomios base de Lagrange.
+
+Esta fórmula garantiza que el polinomio pase exactamente por todos los puntos proporcionados.
+                </p>
+
+                <span class="numero">
+
+                    7
+
+                </span>
+
+            </section>
+
+
+
+            <section class="pagina derecha">
+
+                <div class="encabezado">
+
+                    ✏ Procedimiento
+
+                </div>
+
+                <p>
+
+                    Para aplicar el método de Lagrange se siguen los siguientes pasos:
+
+-Identificar los puntos conocidos (x,y).
+-Construir los polinomios base de Lagrange.
+-Multiplicar cada polinomio por su valor correspondiente yi.
+-Sumar todos los términos obtenidos.
+-Simplificar el resultado para obtener el polinomio final.
+-Sustituir el valor deseado de x para calcular la aproximación.
+                </p>
+                
+                <span class="numero">
+
+                    8
+
+                </span>
+
+            </section>
+
+        </div>
+
+    <!--==========================
+                HOJA 5
+        ===========================-->
+
+        <div class="hoja">
+
+            <section class="pagina izquierda">
+
+                <div class="encabezado">
+
+                    💡 Ejemplo
+            
+
+                </div>
+
+                <p>
+                    Se tienen los siguientes datos:
+
+x    	y
+1	    2
+2	    3
+4	    5
+                </p>
+                <p>
+                    Se desea estimar el valor cuando: x=3
+                </p>
+                <p>
+                    Aplicando el método de Lagrange se obtiene el siguiente polinomio:
+
+P(x)=6−1(x−2)(x−4)+23(x−1)(x−4)−35(x−1)(x−2)
+                </p>
+                <p>
+                   Al sustituir:
+
+P(3)=4
+                </p>
+                <p>
+                    Por lo tanto, el valor aproximado para x=3 es: y = 4
+                </p>
+
+                <span class="numero">
+
+                    9
+
+                </span>
+
+            </section>
+
+
+
+            <section class="pagina derecha">
+
+                <div class="encabezado">
+
+                    🌎 Aplicaciones
+
+                </div>
+
+                <p>
+                    La interpolación mediante el método de Lagrange tiene numerosas aplicaciones en distintas áreas:
+                </p>
+                <p>
+-Ingeniería civil para estimar mediciones.
+-Ingeniería mecánica para análisis de materiales.
+-Programación de software científico.
+-Modelado matemático.
+-Inteligencia artificial y aprendizaje automático.
+-Procesamiento digital de imágenes.
+-Diseño gráfico por computadora.
+-Economía y análisis financiero.
+-Meteorología para estimar temperaturas.
+-Medicina para análisis estadísticos.
+-Física y simulaciones numéricas.
+                </p>
+                
+
+                <span class="numero">
+
+                    10
+
+                </span>
+
+            </section>
+
+        </div>
+
+    <!--==========================
+                HOJA 6
+        ===========================-->
+
+        <div class="hoja">
+
+            <section class="pagina izquierda">
+
+                <div class="encabezado">
+
+                    ⚖ Ventajas
+            
+                </div>
+
+                <p>
+                   Entre las principales ventajas del método de Lagrange se encuentran:
+                </p>
+                <p>
+                    -Fácil de comprender e implementar.
+-Proporciona una solución exacta para los puntos conocidos.
+-No requiere resolver sistemas de ecuaciones.
+-Es útil cuando se trabaja con pocos datos.
+-Permite construir un único polinomio de interpolación.
+-Es ampliamente utilizado en métodos numéricos y programación.
+-Tiene aplicaciones en diversas ramas de la ciencia y la ingeniería.
+                </p>
+
+                <span class="numero">
+
+                    11
+
+                </span>
+
+            </section>
+
+
+
+            <section class="pagina derecha">
+
+                <div class="encabezado">
+
+                    📚 Bibliografía
+
+                </div>
+
+                <p>
+                    -Burden, R. L., & Faires, J. D. (2020). Análisis Numérico (10.ª ed.). Cengage Learning.
+-Chapra, S. C., & Canale, R. P. (2015). Métodos Numéricos para Ingenieros (7.ª ed.). McGraw-Hill.
+-Gerald, C. F., & Wheatley, P. O. (2004). Applied Numerical Analysis. Pearson.
+-Kreyszig, E. (2013). Matemáticas Avanzadas para Ingeniería (10.ª ed.). Wiley.
+-Sauer, T. (2018). Numerical Analysis (3rd ed.). Pearson.
+                </p>
+                
+
+                <span class="numero">
+
+                    12
+
+                </span>
+
+            </section>
+
+        </div>
+
+    </div>
+
+
+    
+
+    <!--==========================
+            CONTROLES
+    ===========================-->
+
+    <div class="controles">
+
+        <button id="anterior">
+
+            ◀
+
+        </button>
+
+        <button id="siguiente">
+
+            ▶
+
+        </button>
+
+    </div>
+
+
+
+</div>
+
+</div>
+
+</section>
+
+<script src="/js/libro.js"></script>
+
+<!-- ================= ASISTENTE DE IA ================= -->
+
+<div id="asistenteIA">
+
+    <button id="abrirAsistente" title="Preguntar a Intermath IA">🤖</button>
+
+    <div id="panelAsistente" class="oculto">
+
+        <div class="asistente-header">
+
+            <span>🤖 Asistente Intermath</span>
+
+            <button id="cerrarAsistente">✕</button>
+
+        </div>
+
+        <div id="mensajesAsistente" class="asistente-mensajes">
+
+            <div class="msg msg-bot">
+                ¡Hola! 👋 Pregúntame sobre interpolación, el método de Lagrange o cómo usar la calculadora.
+            </div>
+
+        </div>
+
+        <form id="formAsistente" class="asistente-form">
+
+            <input id="inputAsistente" type="text" placeholder="Escribe tu pregunta..." autocomplete="off">
+
+            <button type="submit">➤</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="/js/asistente.js"></script>
+
+</body>
+
+</html>

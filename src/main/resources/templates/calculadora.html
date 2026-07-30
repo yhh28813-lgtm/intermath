@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Intermath | Calculadora</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/calculadora.css">
+    <link rel="stylesheet" href="/css/asistente.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <h2>🧠 Intermath</h2>
+
+        <nav>
+
+            <a href="/">Inicio</a>
+
+            <a href="/calculadora" class="activo">Calculadora</a>
+
+            <a href="/teoria">Teoría</a>
+            <button id="modoOscuro">🌙</button>
+            <script src="/js/tema.js"></script>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ================= CONTENIDO ================= -->
+
+    <main class="contenedor">
+
+        <section class="card">
+
+            <h1>🧮 Calculadora de Interpolación</h1>
+
+            <p class="descripcion">
+
+                Aprende y calcula el método de
+                <strong>Interpolación de Lagrange</strong>
+                de forma visual.
+
+            </p>
+
+
+
+            <!-- Número de puntos -->
+
+            <div class="grupo">
+
+                <label for="cantidad">
+
+                    Número de puntos
+
+                </label>
+
+                <select id="cantidad">
+
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- Tabla -->
+
+            <div id="tablaPuntos"></div>
+
+
+
+            <!-- Valor -->
+
+            <div class="grupo">
+
+                <label for="valorX">
+
+                    Valor de X a interpolar
+
+                </label>
+
+                <input
+                    id="valorX"
+                    class="valor"
+                    type="number"
+                    placeholder="Ejemplo: 2.5">
+
+            </div>
+
+
+
+            <!-- Botones -->
+
+            <div class="botones">
+
+                <button id="btnCalcular">
+
+                    🚀 Calcular
+
+                </button>
+
+                <button id="btnLimpiar">
+
+                    🧹 Limpiar
+
+                </button>
+
+                <button id="btnProcedimiento">
+
+                    📖 Procedimiento
+
+                </button>
+
+                <button id="btnPDF">
+
+                    📄 PDF
+
+                </button>
+
+            </div>
+
+
+
+            <!-- Resultado -->
+
+            <div
+                id="resultado"
+                class="resultado">
+
+            </div>
+
+
+
+            <!-- Procedimiento -->
+
+            <div
+                id="procedimiento"
+                class="procedimiento">
+
+            </div>
+
+
+
+            <!-- Grafica -->
+
+            <div class="grafica">
+
+                <h2>📈 Gráfica de Interpolación</h2>
+
+                <canvas id="graficaInterpolacion"></canvas>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- JavaScript -->
+
+    <script src="/js/calculadora.js"></script>
+
+    <!-- ================= ASISTENTE DE IA ================= -->
+
+    <div id="asistenteIA">
+
+        <button id="abrirAsistente" title="Preguntar a Intermath IA">🤖</button>
+
+        <div id="panelAsistente" class="oculto">
+
+            <div class="asistente-header">
+
+                <span>🤖 Asistente Intermath</span>
+
+                <button id="cerrarAsistente">✕</button>
+
+            </div>
+
+            <div id="mensajesAsistente" class="asistente-mensajes">
+
+                <div class="msg msg-bot">
+                    ¡Hola! 👋 Pregúntame sobre interpolación, el método de Lagrange o cómo usar la calculadora.
+                </div>
+
+            </div>
+
+            <form id="formAsistente" class="asistente-form">
+
+                <input id="inputAsistente" type="text" placeholder="Escribe tu pregunta..." autocomplete="off">
+
+                <button type="submit">➤</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="/js/asistente.js"></script>
+
+</body>
+
+</html>
